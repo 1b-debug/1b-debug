@@ -14,3 +14,11 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+<!-- robotics-portfolio:start -->
+## 机器人工程本科｜做视觉感知、状态估计和运动控制
+
+- **视觉感知** · 在 COCO 2017 六类子集上从随机初始化训练 YOLO11n，全量验证集 AP 为 5.70。 [COCO 边界框检测](https://github.com/1b-debug/coco2017-scratch-detector)
+- **状态估计** · 在同一组 MOT17 检测框上加入卡尔曼预测，合并 IDF1 从 53.33 升至 56.82，ID 切换从 107 降至 78。 [多目标跟踪](https://github.com/1b-debug/mot17-kalman-tracker)
+- **运动控制** · 对照 Pure Pursuit 和 Stanley，高速急弯中 Stanley 的横向 RMSE 为 0.323 m，转角饱和约占 25.4%。 [车辆路径跟踪](https://github.com/1b-debug/vehicle-path-tracking)
+<!-- robotics-portfolio:end -->
