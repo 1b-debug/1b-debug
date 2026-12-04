@@ -18,7 +18,9 @@ Here are some ideas to get you started:
 <!-- robotics-portfolio:start -->
 ## 机器人工程本科｜做视觉感知、状态估计和运动控制
 
-- **视觉感知** · 在 COCO 2017 六类子集上从随机初始化训练 YOLO11n，全量验证集 AP 为 5.70。 [COCO 边界框检测](https://github.com/1b-debug/coco2017-scratch-detector)
-- **状态估计** · 在同一组 MOT17 检测框上加入卡尔曼预测，合并 IDF1 从 53.33 升至 56.82，ID 切换从 107 降至 78。 [多目标跟踪](https://github.com/1b-debug/mot17-kalman-tracker)
-- **运动控制** · 对照 Pure Pursuit 和 Stanley，高速急弯中 Stanley 的横向 RMSE 为 0.323 m，转角饱和约占 25.4%。 [车辆路径跟踪](https://github.com/1b-debug/vehicle-path-tracking)
+- **视觉感知** · 固定训练预算时，增加训练图能提高检测 AP 吗？用 YOLO11n 从同一组随机参数训练，每组 18,000 次更新。在固定的 4,500 张 COCO 验证图上，2,400 张图组的六类 AP 为 **12.91**，12,000 张图组为 **12.54**。 [COCO 边界框检测](https://github.com/1b-debug/coco2017-scratch-detector)
+- **状态估计** · 卡尔曼预测能否在不同视频和检测漏失条件下保住轨迹 ID？固定 Faster R-CNN 输入框，对比上一框匹配和卡尔曼预测。在 MOT17 的 04、10、13 共 2,454 帧上，原始检测的合并 IDF1 从 **51.89 升至 54.45**，ID 切换从 **1,095 降至 776**。 [MOT17 多目标跟踪](https://github.com/1b-debug/mot17-kalman-tracker)
+- **运动控制** · 速度、曲率和转向延迟怎样影响跟踪误差？用运动学自行车模型分开对照 Pure Pursuit 和 Stanley。在 10 m/s 缓弯的同一段 8–72 m 参考路径上，延迟从 0 增至 0.40 s 时，Pure Pursuit 的横向 RMSE 从 **0.143 m 升到 2.615 m**。 [车辆路径跟踪](https://github.com/1b-debug/vehicle-path-tracking)
+
+检测采用 Ultralytics 的 YOLO11n 架构，跟踪评测使用 TrackEval，路径跟踪实现参考 Pure Pursuit 与 Stanley 的原始方法。Codex 协助编写代码、运行和核验实验、整理文档。
 <!-- robotics-portfolio:end -->
