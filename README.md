@@ -18,9 +18,9 @@ Here are some ideas to get you started:
 <!-- robotics-portfolio:start -->
 ## 离线视频行人感知
 
-从视频或图像序列生成行人检测框、带 ID 的轨迹和可视化回放。固定自训 YOLO11n 的检测框，在 MOT17 五段共 3,954 帧上加入卡尔曼预测，ID 切换从 **1,265 降至 1,014**，HOTA 从 **26.12 升至 26.21**。
+行人检测分数短暂下降时，低分框能否接住原轨迹 ID？在 MOT17 五段共 3,954 帧上，仅用高分框、直接降阈值、二阶段关联的 HOTA 分别为 **26.21、25.37、27.68**。二阶段相对直接降阈值少了 **5,585** 次误检，相对高分基线多了 **51** 次 ID 切换。
 
-[演示](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/results/video-perception/demo.svg) · [代码](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/perception.py) · [实验结果](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/results/video-perception/metrics.json)
+[演示](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/demo.svg) ｜ [代码](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/tracker.py) ｜ [实验结果](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/results/low-score/evaluation.json)
 
 ## 其他项目
 
