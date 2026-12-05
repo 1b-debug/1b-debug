@@ -1,4 +1,4 @@
-## Hi there 👋
+# 机器人工程本科｜做视觉感知、状态估计和运动控制
 
 <!--
 **1b-debug/1b-debug** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
@@ -16,11 +16,16 @@ Here are some ideas to get you started:
 -->
 
 <!-- robotics-portfolio:start -->
-## 机器人工程本科｜做视觉感知、状态估计和运动控制
+## 离线视频行人感知
 
-- **视觉感知** · 固定训练预算时，增加训练图能提高检测 AP 吗？用 YOLO11n 从同一组随机参数训练，每组 18,000 次更新。在固定的 4,500 张 COCO 验证图上，2,400 张图组的六类 AP 为 **12.91**，12,000 张图组为 **12.54**。 [COCO 边界框检测](https://github.com/1b-debug/coco2017-scratch-detector)
-- **状态估计** · 卡尔曼预测能否在不同视频和检测漏失条件下保住轨迹 ID？固定 Faster R-CNN 输入框，对比上一框匹配和卡尔曼预测。在 MOT17 的 04、10、13 共 2,454 帧上，原始检测的合并 IDF1 从 **51.89 升至 54.45**，ID 切换从 **1,095 降至 776**。 [MOT17 多目标跟踪](https://github.com/1b-debug/mot17-kalman-tracker)
-- **运动控制** · 速度、曲率和转向延迟怎样影响跟踪误差？用运动学自行车模型分开对照 Pure Pursuit 和 Stanley。在 10 m/s 缓弯的同一段 8–72 m 参考路径上，延迟从 0 增至 0.40 s 时，Pure Pursuit 的横向 RMSE 从 **0.143 m 升到 2.615 m**。 [车辆路径跟踪](https://github.com/1b-debug/vehicle-path-tracking)
+从视频或图像序列生成行人检测框、带 ID 的轨迹和可视化回放。固定自训 YOLO11n 的检测框，在 MOT17 五段共 3,954 帧上加入卡尔曼预测，ID 切换从 **1,265 降至 1,014**，HOTA 从 **26.12 升至 26.21**。
 
-检测采用 Ultralytics 的 YOLO11n 架构，跟踪评测使用 TrackEval，路径跟踪实现参考 Pure Pursuit 与 Stanley 的原始方法。Codex 协助编写代码、运行和核验实验、整理文档。
+[演示](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/results/video-perception/demo.svg) · [代码](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/perception.py) · [实验结果](https://github.com/1b-debug/mot17-kalman-tracker/blob/main/results/video-perception/metrics.json)
+
+## 其他项目
+
+- **COCO 边界框检测** · 使用同一自训权重把推理尺寸从 384 提到 640，500 张开发图上的小目标 AP 从 **3.97 升至 7.26**，六类 AP 从 16.51 降至 15.43。 [项目和实验](https://github.com/1b-debug/coco2017-scratch-detector)
+- **车辆路径跟踪** · 固定 Pure Pursuit 和 0.40 秒转向延迟，基于曲率的速度规划把仿真的横向 RMSE 从 **1.539 m 降至 0.984 m**，通行时间从 9.93 s 增至 13.13 s。 [项目和实验](https://github.com/1b-debug/vehicle-path-tracking)
+
+检测器采用 Ultralytics 的 YOLO11n 架构，视频对照分别使用本项目自训权重和官方预训练权重。项目实现了检测框缓存、卡尔曼预测与轨迹关联、曲率速度规划。跟踪评估使用 TrackEval，横向控制复现了 Pure Pursuit 与 Stanley。Codex 协助实现、运行和验证实验、整理文档。
 <!-- robotics-portfolio:end -->
