@@ -22,7 +22,7 @@
 
 | 项目 | 观察到什么 |
 |---|---|
-| [机器人状态估计](https://github.com/1b-debug/robotics-state-estimation) | 位置观测噪声标准差翻倍时，调整观测权重使平均位置误差从 0.2420 米降至 0.2124 米，8 个种子的配对差区间仍跨零。 |
+| [机器人状态估计](https://github.com/1b-debug/robotics-state-estimation) | 32 个仿真种子中，归一化回溯相对 EKF 平均降低位置 RMSE 18.09 毫米，单步耗时增加约 81%。三个可用实测留出序列均由 EKF 领先。[定位回放](https://1b-debug.github.io/localization/) · [研究稿](https://github.com/1b-debug/robotics-state-estimation/blob/v1.2.0/docs/study/study.pdf) · [首期噪声对照](https://github.com/1b-debug/robotics-state-estimation/blob/v1.1.0/docs/report.md) |
 | [车辆路径跟踪](https://github.com/1b-debug/vehicle-path-tracking) | 轴距增加 15% 时，非线性 MPC 的横向误差小于线性 MPC。换成 200 毫秒执行延迟后，两者排序反转。 |
 | [COCO 六类目标检测](https://github.com/1b-debug/coco2017-scratch-detector) | 在每个种子固定更新 3,000 步的历史实验中，TinyDet 训练集从 2,400 张扩到 12,000 张，三种子平均 AP 从 1.751 升至 2.830。 |
 | [MOT17 遮挡恢复](https://github.com/1b-debug/mot17-kalman-tracker) | 287 个低可见度缺口中，用最后一次观测框补做关联，原身份恢复从 65 次增至 69 次。 |
